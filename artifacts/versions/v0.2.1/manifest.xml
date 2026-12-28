@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModManifest>
+  <ID>yuyuan.starting_inventory_box</ID>
+  <Name>初始箱子（starting inventory box）</Name>
+  <Author>芋圆（yuyuan）</Author>
+  <ModVersion>0.2.1</ModVersion>
+  <Description>新建存档时拦截赠送的初始物品，按机器/非机器分别装入「机器初始箱子」与「物品初始箱子」，两个箱子各占 2×2 格，内部容量默认为玩家主库存栏面积的两倍；之后到账的赠礼与柜台上的物品、机器也会补收进对应箱子。箱内物品和机器处于「冻结」状态：从箱子取出之前不参与任何游戏运算（如机器运转、物品消耗、老化或变质），并以天蓝色半透明遮罩标示，取出后解除冻结。箱内物品只能取出、不能放回，取空后箱子自动消失；新建存档会弹一次冻结说明，非新建存档不拦截物品、不生成箱子，只弹一次可「不再提醒」的老存档提示。</Description>
+  <GameVersions>
+    <Version>0.46D</Version>
+  </GameVersions>
+  <Capabilities />
+  <Assemblies>
+    <Assembly>StartingInventoryBox.dll</Assembly>
+  </Assemblies>
+</ModManifest>

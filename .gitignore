@@ -1,0 +1,6 @@
+src/bin/
+src/obj/
+__pycache__/
+*.py[cod]
+tools/upload_zh.vdf
+tools/upload_en.vdf

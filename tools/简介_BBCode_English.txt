@@ -1,0 +1,51 @@
+[h1]Starting Inventory Boxes v0.2.2 | Keep Your Starter Haul in Check[/h1]
+New-save gifts can crowd your inventory and counters—and machines may start working before you’re ready. Starting Inventory Boxes sort those items away so you can get organized first.
+
+v0.2.2 update: the frozen tint now covers each occupied grid cell instead of a sprite silhouette, and immovable trash piles from negative starting perks are no longer boxed, staying in your original inventory.
+
+When the main inventory is full, a newly created box prefills the items that belong in it to free space before placement; if placement still fails, the items roll back to their original positions and are retried on the next frame (v0.2.1).
+
+[h1]What it does[/h1]
+[list]
+[*]On a new save, collects starter items from your main inventory, both counters and the display case.
+[*]Non-machine items go into the Item Starting Box; machines go into the Machine Starting Box. Empty boxes are not created.
+[*]Delayed mod gifts and counter items can also be collected during the capture window.
+[*]Each box takes up 2×2 slots. By default, its internal height is twice your main inventory’s height.
+[*]v0.2.2: immovable trash piles from negative starting perks (debris_pile1/2/3, identified by the DEBRIS_PILE_TAG item tag) are not collected, not frozen, and not recorded as captured.
+[/list]
+
+[h1]Frozen state[/h1]
+Until removed, boxed items and machines do not take part in game calculations. Periodic ticks, spoilage and decay, use-count recovery, cold storage and trait expiration, late-night food effects, pawning and theft, and chemical temperature effects are paused.
+
+Frozen contents appear under a translucent sky-blue overlay. As of v0.2.2 the overlay is drawn per occupied grid cell (including 2×2 and irregular shapes) on both the item and its drag ghost. Taking an item out unfreezes it and restores normal behavior.
+
+[h1]Take out only; disappears when empty[/h1]
+[list]
+[*]Items can only be removed. You cannot put them back by dragging, stacking, sorting or using a hopper.
+[*]The box vanishes after its last item is removed.
+[*]Dragging any item or taking something out closes the initial capture window; removed items will not be collected again.
+[/list]
+
+[h1]New saves and existing saves[/h1]
+New saves show a short explanation of the frozen state. Existing saves do not intercept starter items or create boxes; they show a one-time notice with “Don’t remind me” and “Got it” options.
+
+[h1]Capacity setting[/h1]
+[b]capacity_multiplier[/b] defaults to 2 and accepts values from 1 to 4. It affects boxes created for future new saves only; existing boxes retain their saved dimensions.
+
+[h1]Installation[/h1]
+Enable the mod and restart the game. For a manual install, make sure the mod folder contains:
+[code]manifest.xml
+StartingInventoryBox.dll
+Textures/Items/starting_inventory_box_items.png
+Textures/Items/starting_inventory_box_machines.png[/code]
+
+[h1]Notes and known limits[/h1]
+[list]
+[*]Do not disable or uninstall the mod while either box contains items. Without the mod, boxed contents may become unreadable and be lost.
+[*]On saves made with v0.1.0, items already in boxes are frozen on load, but leftover items outside the boxes are not collected.
+[*]A third-party mod using its own direct item-processing loop may bypass freezing. Frozen items still count toward total weight/value displays, and frozen power converters may still incur maintenance costs.
+[/list]
+
+v0.2.0 was playtested in-game; v0.2.1 and v0.2.2 both await an in-game retest. v0.2.2 is prepared locally and has not been uploaded.
+
+By yuyuan · yuyuan.starting_inventory_box

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>StartingInventoryBox</AssemblyName>
+    <LangVersion>9</LangVersion>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <NoWarn>CS0436;CS0649;CS0169</NoWarn>
+    <!-- ManagedDir 必须由调用方通过 -p:ManagedDir=... 显式提供；不再保留本机默认路径。 -->
+    <!-- 版本自证：dll 内的 InformationalVersion 直接取自模组根目录 manifest.xml 的 ModVersion。 -->
+    <ModVersion>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\..\manifest.xml')), '&lt;ModVersion&gt;([^&lt;]*)&lt;/ModVersion&gt;').Groups[1].Value.Trim())</ModVersion>
+    <InformationalVersion>$(ModVersion)</InformationalVersion>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(ManagedDir)' != ''">
+    <Reference Include="Assembly-CSharp"><HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(ManagedDir)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(ManagedDir)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(ManagedDir)\Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(ManagedDir)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="RequireManagedDir" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(ManagedDir)' == ''" Text="ManagedDir is required. Pass -p:ManagedDir=&quot;...\Probably Stolen_Data\Managed&quot;." />
+  </Target>
+</Project>
